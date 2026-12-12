@@ -31,12 +31,13 @@ class LabelSorter:
         self.misc_filename = "Mixed"
         
         self.order_count = 0
-        
-        # regex patterns for filename sanitization which will als be needed for unit testing.
-        self.reserved_characters_pattern = r"[,\/\\\:\*\?\"\<\>]"
-        #self.product_codes_pattern = r"\|\s([A-Z]|\d)+\s\(\s((\d|[A-Z]){1,4}-*){1,3}\s\)|" # HSN30049011
-        self.product_codes_pattern = r"B0.*|HSN.*|\s\w{1,2}\d*-.*"
-        self.remaining_words_pattern = r"\s{2}|\n|Shipping Charges|\/|\||:"
+
+        self.sanitization_patterns = {
+            "reserved_characters_pattern" : r"[,\/\\\:\*\?\"\<\>]",
+            "product_codes_pattern" : r"B0.*|HSN.*|\s\w{1,2}\d*-.*",
+            "remaining_words_pattern" : r"\s{2}|\n|Shipping Charges|\/|:",
+            "spaces" : r"\s{1,10}"
+        }
         
     def convert_to_ocr(self):
         """Converts the scanned image pages to ocr friendly.
@@ -120,6 +121,8 @@ class LabelSorter:
             str : filename with unwanted characters removed.
         """
         try:
+            for name, pattern in self.sanitization_patterns.items():
+                input_filename = re.sub(pattern," ",input_filename)
             return input_filename
         except TypeError as te:
             raise TypeError(f"Got {type(input_filename)} instead of string in sanitized filename")
@@ -188,7 +191,7 @@ class LabelSorter:
         except AttributeError as ae:
             raise AttributeError(f"Attribute issues found at summary dictionary : \n {ae}")
         else:
-            print(summary_dict)
+            #print(summary_dict)
             return summary_dict
             
     def create_pdf_file(self, pdf_name, page_numbers):
@@ -224,6 +227,7 @@ class LabelSorter:
         """Generates out pdf files by parsing the summary dictionary.
         """
         summary_dict = self.create_sorting_summary()
+        print(summary_dict)
         
         #pprint(summary_dict.keys())
         
