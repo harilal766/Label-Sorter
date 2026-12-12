@@ -120,8 +120,7 @@ class LabelSorter:
             str : filename with unwanted characters removed.
         """
         try:
-            
-            return input_filename.split("|")[0]
+            return input_filename
         except TypeError as te:
             raise TypeError(f"Got {type(input_filename)} instead of string in sanitized filename")
             
@@ -165,14 +164,19 @@ class LabelSorter:
                         variation_names = summary_dict.keys()
                         if page_summary != None:
                             pages_to_insert = [label_instance.page_number - 1,label_instance.page_number] if self.platform == "Amazon" else [label_instance.page_number]
-                            for product_data in page_summary:
-                                prodname = self.sanitize_filename(product_data["name"]) 
-                                if len(page_summary) == 1:
-                                    if not prodname in variation_names:
-                                        summary_dict[prodname] = []
-                                    summary_dict[prodname] += pages_to_insert
-                        else:
-                            print("Page summary is empty")
+                            if len(page_summary) == 1:
+                                page_summary = page_summary[0]
+                                prodname = self.sanitize_filename(page_summary["name"])
+                                prodqty = page_summary["qty"]
+                                
+                                if not prodname in variation_names:
+                                    summary_dict[prodname] = {}
+                                    
+                                if not prodqty in summary_dict[prodname].keys():
+                                    summary_dict[prodname][prodqty] = []
+                                
+                                summary_dict[prodname][prodqty] += pages_to_insert
+
                     
         except AttributeError as ae:
             raise AttributeError(f"Attribute issues found at summary dictionary : \n {ae}")
