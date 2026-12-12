@@ -176,6 +176,13 @@ class LabelSorter:
                                     summary_dict[prodname][prodqty] = []
                                 
                                 summary_dict[prodname][prodqty] += pages_to_insert
+                            
+                            elif len(page_summary) > 1:
+                                if not self.misc_filename in variation_names:
+                                    summary_dict[self.misc_filename] = {
+                                        "pages" : [], f"{self.misc_filename} summary" : {}
+                                    }    
+                                summary_dict[self.misc_filename]["pages"] += pages_to_insert
 
                     
         except AttributeError as ae:

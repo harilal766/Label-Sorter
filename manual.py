@@ -6,5 +6,5 @@ sorter = LabelSorter(
     #pdf_path = input("Enter filepath : ")
     pdf_path = amazon_pdf
 )
-sorter.create_sorting_summary()
+sorter.create_sorted_pdf_files()
 
