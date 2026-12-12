@@ -160,10 +160,9 @@ class LabelSorter:
                         label_instance = IndiapostLabel(page_text=page_text, page_table=page_table, page_num=page_number)
                     #label_instance = page_data.get(self.platform,None)
                     
-                    
-                    
                     if label_instance != None:
                         page_summary = label_instance.get_page_summary()
+                        print(page_summary)
                         variation_names = summary_dict.keys()
                         if page_summary != None:
                             pages_to_insert = [label_instance.page_number - 1,label_instance.page_number] if self.platform == "Amazon" else [label_instance.page_number]
