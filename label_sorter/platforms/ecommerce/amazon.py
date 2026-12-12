@@ -61,7 +61,7 @@ class AmazonLabel(BaseLabel):
                         self.label_items.append(
                             {"name":row['Description'], "qty":row['Qty']}
                         )
-                print(self.label_items)
+                #print(self.label_items)
                 return self.label_items
         except AttributeError:
             raise AttributeError("Check type of the table column")

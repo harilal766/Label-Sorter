@@ -3,8 +3,8 @@ from tests.test_filepaths import *
 
 
 sorter = LabelSorter(
-    pdf_path = input("Enter filepath : ")
-    #pdf_path = amazon_pdf
+    #pdf_path = input("Enter filepath : ")
+    pdf_path = amazon_pdf
 )
-sorter.create_sorted_pdf_files()
+sorter.create_sorting_summary()
 

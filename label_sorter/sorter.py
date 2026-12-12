@@ -106,7 +106,7 @@ class LabelSorter:
         else:
             return platform
 
-    def sanitize_filename(self,sanitized_filename:str):
+    def sanitize_filename(self,input_filename:str):
         """Removes Reserved characters and product codes from the filename to 
         make it suitable for file naming.
 
@@ -120,16 +120,10 @@ class LabelSorter:
             str : filename with unwanted characters removed.
         """
         try:
-            sanitization_patterns = (
-                self.reserved_characters_pattern,self.product_codes_pattern, 
-                self.remaining_words_pattern
-            )
-            for pattern in sanitization_patterns:
-                sanitized_filename = re.sub(pattern,"",sanitized_filename)
-                
-            return sanitized_filename.replace("  "," ")
+            
+            return input_filename.split("|")[0]
         except TypeError as te:
-            raise TypeError(f"Got {type(sanitized_filename)} instead of string in sanitized filename")
+            raise TypeError(f"Got {type(input_filename)} instead of string in sanitized filename")
             
     def create_sorting_summary(self):
         """Adds the product names, variations, the page numbers which consists
@@ -168,30 +162,22 @@ class LabelSorter:
                     
                     if label_instance != None:
                         page_summary = label_instance.get_page_summary()
+                        variation_names = summary_dict.keys()
                         if page_summary != None:
                             pages_to_insert = [label_instance.page_number - 1,label_instance.page_number] if self.platform == "Amazon" else [label_instance.page_number]
-                            # Mixed
-                            if len(page_summary) > 1:
-                                # created dedicated nested dict if not exists
-                                if not self.misc_filename in summary_dict.keys():
-                                    summary_dict[self.misc_filename] = {"pages":[]}
-                                # decide pages to insert based on the platform
-                                summary_dict[self.misc_filename]["pages"] += pages_to_insert
-                                # add page numbers to the dict
-                            elif len(page_summary) == 1 :
-                                prodname = self.sanitize_filename(page_summary[0]["name"]); prod_qty = page_summary[0]["qty"]
-                                # add product name to the summary dict if not exists
-                                if not prodname in summary_dict.keys():
-                                    summary_dict[prodname] = {}
-                                # add nested qty dict to the summary dict if not exists
-                                if not prod_qty in summary_dict[prodname].keys():
-                                    summary_dict[prodname][prod_qty] = pages_to_insert
+                            for product_data in page_summary:
+                                prodname = self.sanitize_filename(product_data["name"]) 
+                                if len(page_summary) == 1:
+                                    if not prodname in variation_names:
+                                        summary_dict[prodname] = []
+                                    summary_dict[prodname] += pages_to_insert
                         else:
                             print("Page summary is empty")
                     
         except AttributeError as ae:
             raise AttributeError(f"Attribute issues found at summary dictionary : \n {ae}")
         else:
+            print(summary_dict)
             return summary_dict
             
     def create_pdf_file(self, pdf_name, page_numbers):
