@@ -127,6 +127,18 @@ class LabelSorter:
         except TypeError as te:
             raise TypeError(f"Got {type(input_filename)} instead of string in sanitized filename")
             
+    def populate_summary_dictionary(self, ):
+        """
+            Since both single item and mixed items orders needs a detailed summary of each item in it.
+            its better to make a seperate function that will take care of this,
+            it should take the summary dictionary as the parameter.
+        """
+        try:
+            pass
+        except KeyError:
+            print("Key error detected.")
+
+
     def create_sorting_summary(self):
         """Adds the product names, variations, the page numbers which consists
         of it in nested dictionary format. 
@@ -138,7 +150,7 @@ class LabelSorter:
             dict : dictionary that contains full summary of the input pdf file.
         """
         # summary dictionaries
-        summary_dict = {}
+        summary_dict = {}; single_items_summary = {}; mixed_items_summary = {}
         try:
             with pdfplumber.open(self.input_filepath) as pdf_file:
                 self.order_count = 0
@@ -159,17 +171,19 @@ class LabelSorter:
                     elif self.platform == "Indiapost":
                         label_instance = IndiapostLabel(page_text=page_text, page_table=page_table, page_num=page_number)
                     #label_instance = page_data.get(self.platform,None)
-                    
+
                     if label_instance != None:
                         page_summary = label_instance.get_page_summary()
                         print(page_summary)
-                        variation_names = summary_dict.keys()
                         if page_summary != None:
                             pages_to_insert = [label_instance.page_number - 1,label_instance.page_number] if self.platform == "Amazon" else [label_instance.page_number]
                             if len(page_summary) == 1:
                                 page_summary = page_summary[0]
                                 prodname = self.sanitize_filename(page_summary["name"])
                                 prodqty = page_summary["qty"]
+
+
+                                variation_names = summary_dict.keys()
                                 
                                 if not prodname in variation_names:
                                     summary_dict[prodname] = {}
@@ -186,7 +200,6 @@ class LabelSorter:
                                     }    
                                 summary_dict[self.misc_filename]["pages"] += pages_to_insert
 
-                    
         except AttributeError as ae:
             raise AttributeError(f"Attribute issues found at summary dictionary : \n {ae}")
         else:
@@ -249,7 +262,6 @@ class LabelSorter:
                     #print(f"Writing Single item order",end=", ")
                     for qty,page_list in value.items():
                         output_count += 1
-                        #print(f"Detected more than one qty.")
                         self.create_pdf_file(
                             pdf_name = f"{output_count} - {sorting_key} - {qty}", page_numbers=page_list
                         )
