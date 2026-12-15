@@ -177,13 +177,11 @@ class LabelSorter:
                         print(page_summary)
                         if page_summary != None:
                             pages_to_insert = [label_instance.page_number - 1,label_instance.page_number] if self.platform == "Amazon" else [label_instance.page_number]
+                            variation_names = summary_dict.keys()
                             if len(page_summary) == 1:
                                 page_summary = page_summary[0]
                                 prodname = self.sanitize_filename(page_summary["name"])
                                 prodqty = page_summary["qty"]
-
-
-                                variation_names = summary_dict.keys()
                                 
                                 if not prodname in variation_names:
                                     summary_dict[prodname] = {}
