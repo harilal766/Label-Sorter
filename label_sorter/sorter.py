@@ -4,7 +4,7 @@ from pprint import pprint
 from label_sorter.platforms.base_label import BaseLabel
 from label_sorter.platforms.ecommerce.shopify import ShopifyLabel
 from label_sorter.platforms.ecommerce.amazon import AmazonLabel
-from label_sorter.platforms.courier.indiapost import IndiapostLabel
+from label_sorter.platforms.courier.indiapost import PostBridgeLabel
 
 logging.getLogger('pdfminer').setLevel(logging.ERROR)
 
@@ -73,7 +73,7 @@ class LabelSorter:
                     "id_count" : 0
                 },
                 "Indiapost" : {
-                    "id_pattern" : IndiapostLabel.TRACKING_ID_PATTERN,
+                    "id_pattern" : PostBridgeLabel.TRACKING_ID_PATTERN,
                     "id_count" : 0
                 }
             }
@@ -161,7 +161,7 @@ class LabelSorter:
                     page_data = {
                         "Shopify" : ShopifyLabel(page_text=page_text, page_table=page_table,page_num=page_number),
                         "Amazon" : AmazonLabel(page_text=page_text, page_table=page_table,page_num=page_number),
-                        "Indiapost" : IndiapostLabel(page_text=page_text, page_table=page_table, page_num=page_number)
+                        "Indiapost" : PostBridgeLabel(page_text=page_text, page_table=page_table, page_num=page_number)
                     }
                 
                     if self.platform == "Shopify":
@@ -169,7 +169,7 @@ class LabelSorter:
                     elif self.platform == "Amazon":
                         label_instance = AmazonLabel(page_text=page_text, page_table=page_table,page_num=page_number)
                     elif self.platform == "Indiapost":
-                        label_instance = IndiapostLabel(page_text=page_text, page_table=page_table, page_num=page_number)
+                        label_instance = PostBridgeLabel(page_text=page_text, page_table=page_table, page_num=page_number)
                     #label_instance = page_data.get(self.platform,None)
 
                     if label_instance != None:
