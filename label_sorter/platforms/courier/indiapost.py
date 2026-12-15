@@ -1,6 +1,7 @@
 from label_sorter.platforms.base_label import BaseLabel
 
 import re
+import pandas as pd
 
 
 class IndiapostLabel(BaseLabel):
@@ -30,14 +31,12 @@ class PostBridgeLabel(IndiapostLabel):
         # Shipping Label
         if self.get_pagetype() == self.PAGE_TYPES[0]:
             self.tracking_id = self.extract_id("tracking")
-            header_pattern = 'Product name'
-            for row in self.page_table[0]:
-                print(row)
-                """
-                if len(row) == 2 and type(row[0]) == str and row[1].isnumeric():
-                    self.label_items.append({
-                        "name" : row[0], "qty" : row[1]
-                    })
-                """
-            #print(self.label_items)
+            prodname_header = 'Product name'; prodqty_header = 'Qty'
+            for row in self.page_table:
+                if len(row) >= 2 and type(row[0]) == list and row[0][0] == prodname_header:
+                    product_df = pd.DataFrame(row[1:], columns=row[0])
+                    for index, table_row in product_df.iterrows():
+                        self.label_items.append({
+                            "name" : table_row[prodname_header], "qty" : table_row[prodqty_header]
+                        })
             return self.label_items
