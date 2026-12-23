@@ -170,12 +170,16 @@ class LabelSorter:
                         label_instance = AmazonLabel(page_text=page_text, page_table=page_table,page_num=page_number)
                     elif self.platform == "Indiapost":
                         label_instance = PostBridgeLabel(page_text=page_text, page_table=page_table, page_num=page_number)
-                    #label_instance = page_data.get(self.platform,None)
+
+                    print(f"Platform : {self.platform}")
+                    print("Page summary")
 
                     if label_instance != None:
                         page_summary = label_instance.get_page_summary()
+                        
                         print(page_summary)
-                        if page_summary != None:
+
+                        if page_summary != None and len(page_summary) > 0:
                             pages_to_insert = [label_instance.page_number - 1,label_instance.page_number] if self.platform == "Amazon" else [label_instance.page_number]
                             variation_names = summary_dict.keys()
                             if len(page_summary) == 1:
@@ -197,6 +201,8 @@ class LabelSorter:
                                         "pages" : [], f"{self.misc_filename} summary" : {}
                                     }    
                                 summary_dict[self.misc_filename]["pages"] += pages_to_insert
+                        else:
+                            print(f"Page summary is empty for page {page_number}.")
 
         except AttributeError as ae:
             raise AttributeError(f"Attribute issues found at summary dictionary : \n {ae}")
@@ -237,10 +243,7 @@ class LabelSorter:
         """Generates out pdf files by parsing the summary dictionary.
         """
         summary_dict = self.create_sorting_summary()
-        print(summary_dict)
-        
-        #pprint(summary_dict.keys())
-        
+        print(f"Summary : {summary_dict}")
         if len(summary_dict.keys()) == 0:
             sys.exit("Cannot sort with empty summary...")
             

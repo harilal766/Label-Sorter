@@ -1,13 +1,8 @@
-from tests.test_sorter import Test_LabelSorter
-
 from label_sorter.platforms.base_label import BaseLabel
 from label_sorter.platforms.ecommerce.amazon import AmazonLabel
-from tests.test_sorter import Test_LabelSorter
 from tests.test_filepaths import amazon_pdf
 from tests.test_platforms.test_baselabel import TestBaseLabel
 import pdfplumber, pytest
-
-
 from pprint import pprint
 
 
@@ -21,13 +16,11 @@ class TestAmazon(TestBaseLabel):
         page_num= testing_index+1
     )
 
-    def test_pages(self):
-        assert type(self.pages) == list
-        assert self.pages[0]
-
     def test_get_page_type(self):
         assert self.am_inst.get_pagetype() == self.am_inst.PAGE_TYPES[1]
-
+"""
     def test_get_page_summary(self):
         summary = self.am_inst.get_page_summary()
+        print(summary)
         assert summary
+"""

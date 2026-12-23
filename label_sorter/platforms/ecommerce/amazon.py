@@ -14,23 +14,28 @@ class AmazonLabel(BaseLabel):
         #self.amazon_product_name_pattern = r'\|\s[A-Z\d]+\s\(\s[A-Z\d-]+\s\)(\s|\n)Shipping Charges'
         self.product_name_pattern = r'\|\s[A-Z\d]+\s\(\s[A-Z\d-]+\s\)(\s|\n)'
         self.ship_date_pattern = r'\d{2}\.\d{2}\.\d{4}'
+        
+        self.product_table = None
             
     def get_pagetype(self):
         type = None
         try:
-            # Order Number:
-            #if re.findall(self.ORDER_ID_PATTERN,self.label_page_text):
-            if re.findall(r'Order Number:',self.label_page_text):
-                type = self.PAGE_TYPES[1]
+            if self.page_table == None:
+                type = self.PAGE_TYPES[0]
             else:
-                if re.findall(r'^Tax Invoice/Bill of Supply/Cash Memo',self.label_page_text):
-                    type = self.PAGE_TYPES[2]
+                if self.page_table[1][0].isnumeric():
+                    type = self.PAGE_TYPES[1]
+                    """
+                    self.product_table = pd.DataFrame(
+                        data=self.page_table[1:], columns=self.page_table[0],index=False
+                    )
+                    """
                 else:
-                    type = self.PAGE_TYPES[0]
+                    type = self.PAGE_TYPES[2]
+            print(type)
+            return type
         except Exception as e:
             print(e)
-        else:
-            return type
     
     def get_page_summary(self) -> dict:
         """Reads the items table in the invoice page  
@@ -51,17 +56,15 @@ class AmazonLabel(BaseLabel):
                 # Update product rows based on overlapped and normal invoice pages
                 # the whole table in the invoice page is made as a 2d array, it should be made into a dictionary or pandas df form
                 
-                self.page_table = self.page_table[0]
-                
-                table_df = pd.DataFrame(self.page_table[1:],columns=self.page_table[0])
-                
-                for index, row in table_df.iterrows():
-                    #print(row['Sl.\nNo'], row['Description'], row['Qty'])
-                    if row['Sl.\nNo'].isnumeric():
-                        self.label_items.append(
-                            {"name":row['Description'], "qty":row['Qty']}
-                        )
-                #print(self.label_items)
+                if self.product_table == None:
+                    print("No table found on invoice page")
+                else:
+                    for index, row in self.product_table.iterrows():
+                        serial_number = row['Sl.\nNo']
+                        if serial_number != None and serial_number.isnumeric():
+                            self.label_items.append(
+                                {"name":row['Description'], "qty":row['Qty']}
+                            )
                 return self.label_items
         except AttributeError:
             raise AttributeError("Check type of the table column")

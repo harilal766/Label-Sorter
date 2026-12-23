@@ -33,10 +33,11 @@ class PostBridgeLabel(IndiapostLabel):
             self.tracking_id = self.extract_id("tracking")
             prodname_header = 'Product name'; prodqty_header = 'Qty'
             for row in self.page_table:
-                if len(row) >= 2 and type(row[0]) == list and row[0][0] == prodname_header:
-                    product_df = pd.DataFrame(row[1:], columns=row[0])
-                    for index, table_row in product_df.iterrows():
-                        self.label_items.append({
-                            "name" : table_row[prodname_header], "qty" : table_row[prodqty_header]
-                        })
+                if type(row) == list and len(row) == 2:
+                    if row[0][0] == prodname_header:
+                        for data in row[1:]:
+                            print(data)
+                            self.label_items.append({
+                                "name" : data[0], "qty" : data[1]
+                            })
             return self.label_items

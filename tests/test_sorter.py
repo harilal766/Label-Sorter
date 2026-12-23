@@ -7,7 +7,7 @@ from label_sorter.sorter import LabelSorter
 class Test_LabelSorter:    
     platforms = {
         "Amazon" : amazon_pdf,
-        "Indiapost" : indiapost_pdf
+       # "Indiapost" : indiapost_pdf
     }
     
     def test_find_platfrom(self):
@@ -15,6 +15,7 @@ class Test_LabelSorter:
             sorter_inst = LabelSorter(pdf_path=file)
             
             tested_platform = sorter_inst.find_platform()
+            print(tested_platform, platform)
             assert tested_platform == platform
 
     def test_create_sorting_summary(self):

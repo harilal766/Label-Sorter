@@ -64,3 +64,5 @@ class BaseLabel:
             "order_id" : self.order_id,
             "items" : self.label_items
         }
+        
+
