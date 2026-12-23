@@ -17,10 +17,11 @@ class TestAmazon(TestBaseLabel):
     )
 
     def test_get_page_type(self):
-        assert self.am_inst.get_pagetype() == self.am_inst.PAGE_TYPES[1]
-"""
+        pagetype = self.am_inst.get_pagetype() 
+        print(pagetype)
+        assert pagetype == self.am_inst.PAGE_TYPES[self.testing_index]
+
+
     def test_get_page_summary(self):
         summary = self.am_inst.get_page_summary()
-        print(summary)
         assert summary
-"""
