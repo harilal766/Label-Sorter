@@ -155,7 +155,7 @@ class LabelSorter:
             with pdfplumber.open(self.input_filepath) as pdf_file:
                 self.order_count = 0
                 for page_index, page in enumerate(pdf_file.pages):
-                    page_text = page.extract_text(); page_table = page.extract_tables()
+                    page_text = page.extract_text(); page_table = page.extract_table()
                     page_number = page_index+1
                     pages = [page_number-1, page_number] if self.platform == "Amazon" else [page_number]
                     page_data = {
@@ -171,15 +171,15 @@ class LabelSorter:
                     elif self.platform == "Indiapost":
                         label_instance = PostBridgeLabel(page_text=page_text, page_table=page_table, page_num=page_number)
 
-                    print(f"Platform : {self.platform}")
-                    print("Page summary")
+                    #print(f"Platform : {self.platform}")
+                    #print("Page summary")
+
 
                     if label_instance != None:
                         page_summary = label_instance.get_page_summary()
                         
-                        print(page_summary)
 
-                        if page_summary != None and len(page_summary) > 0:
+                        if page_summary != None and len(page_summary.keys) > 0:
                             pages_to_insert = [label_instance.page_number - 1,label_instance.page_number] if self.platform == "Amazon" else [label_instance.page_number]
                             variation_names = summary_dict.keys()
                             if len(page_summary) == 1:
@@ -202,7 +202,8 @@ class LabelSorter:
                                     }    
                                 summary_dict[self.misc_filename]["pages"] += pages_to_insert
                         else:
-                            print(f"Page summary is empty for page {page_number}.")
+                            pass
+                            #print(f"Page summary is empty for page {page_number}.")
 
         except AttributeError as ae:
             raise AttributeError(f"Attribute issues found at summary dictionary : \n {ae}")

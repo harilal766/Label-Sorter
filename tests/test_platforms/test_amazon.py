@@ -21,7 +21,6 @@ class TestAmazon(TestBaseLabel):
         print(pagetype)
         assert pagetype == self.am_inst.PAGE_TYPES[self.testing_index]
 
-
     def test_get_page_summary(self):
         summary = self.am_inst.get_page_summary()
         assert summary

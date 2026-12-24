@@ -11,7 +11,7 @@ class TestShopifyLabel(TestBaseLabel):
     pdf = pdfplumber.open(shopify_pdf)
     pages = pdf.pages
     
-    testing_index = 8 ; test_page = pages[testing_index]
+    testing_index = 0 ; test_page = pages[testing_index]
     sh_inst = ShopifyLabel(
         page_text= test_page.extract_text(), page_table=test_page.extract_table(),
         page_num= testing_index+1

@@ -14,9 +14,6 @@ class AmazonLabel(BaseLabel):
         #self.amazon_product_name_pattern = r'\|\s[A-Z\d]+\s\(\s[A-Z\d-]+\s\)(\s|\n)Shipping Charges'
         self.product_name_pattern = r'\|\s[A-Z\d]+\s\(\s[A-Z\d-]+\s\)(\s|\n)'
         self.ship_date_pattern = r'\d{2}\.\d{2}\.\d{4}'
-
-        if self.page_table != None:
-            self.page_table = self.page_table
         
         self.product_table = None
             
@@ -26,13 +23,9 @@ class AmazonLabel(BaseLabel):
             if self.page_table == None:
                 type = self.PAGE_TYPES[0]
             else:
-                if self.page_table[1][0].isnumeric():
-                    type = self.PAGE_TYPES[1]
-                    self.product_table = pd.DataFrame(
-                        columns=self.page_table[0],data=self.page_table[1:],index=None
-                    )
-                else:
-                    type = self.PAGE_TYPES[2]
+                if len(self.page_table) > 0 and self.page_table[1][0].isnumeric():
+                    print(self.page_table)
+                    
             return type
         except Exception as e:
             print(e)
@@ -50,18 +43,22 @@ class AmazonLabel(BaseLabel):
             # start of amazon function in the future
             # Ensuring invoice pages
             #order_id_match = re.findall(self.ORDER_ID_PATTERN,self.page_text)
+
+            print(self.get_pagetype())
             
             if self.get_pagetype() == self.PAGE_TYPES[1]:
+                print(99)
                 self.order_id = self.extract_id("order")
                 # Update product rows based on overlapped and normal invoice pages
                 # the whole table in the invoice page is made as a 2d array, it should be made into a dictionary or pandas df form
-                print(self.product_table)
-                for index, row in self.product_table.iterrows():
-                    if row["Sl.\nNo"]:
+                sl_no = pd.to_numeric(self.product_table["Sl.\nNo"], errors="coerce")
+                item_rows = self.product_table[sl_no.notna()]
+                
+                for index, row in item_rows.iterrows():
+                    if row["Sl.\nNo"].isnumeric():
                         self.label_items.append(
                             {"name":row['Description'], "qty":row['Qty']}
                         )
-                    print(self.label_items)
                 return self.label_items
         except AttributeError:
             raise AttributeError("Check type of the table column")
