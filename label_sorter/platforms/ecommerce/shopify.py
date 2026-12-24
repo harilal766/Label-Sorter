@@ -8,8 +8,8 @@ class ShopifyLabel(BaseLabel):
     LABEL_PROD_PATTERN = r'ITEMS QUANTITY\s*(.*?)\s*Thank you for shopping with us!'
     LABEL_QTY_PATTERN = r'\d+\sof\s\d+'
     
-    def __init__(self, page_text, page_table,page_num):
-        super().__init__(page_text, page_table,page_num)
+    def __init__(self,page,page_number):
+        super().__init__(page,page_number)
         
     def get_pagetype(self):
         """Since shopify labels can be modified, the input pdf can come with only shipping labels 

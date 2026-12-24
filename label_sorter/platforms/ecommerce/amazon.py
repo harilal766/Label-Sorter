@@ -14,8 +14,6 @@ class AmazonLabel(BaseLabel):
         #self.amazon_product_name_pattern = r'\|\s[A-Z\d]+\s\(\s[A-Z\d-]+\s\)(\s|\n)Shipping Charges'
         self.product_name_pattern = r'\|\s[A-Z\d]+\s\(\s[A-Z\d-]+\s\)(\s|\n)'
         self.ship_date_pattern = r'\d{2}\.\d{2}\.\d{4}'
-        
-        self.product_table = None
             
     def get_pagetype(self):
         type = None
@@ -25,9 +23,7 @@ class AmazonLabel(BaseLabel):
             else:
                 if len(self.page_table) > 0 and self.page_table[1][0].isnumeric():
                     type = self.PAGE_TYPES[1]
-                    self.product_table = pd.DataFrame(
-                        columns=self.page_table[0], data=self.page_table[1:],index=None
-                    )
+                    self.product_table = self.get_product_table()
                 else:
                     type = self.PAGE_TYPES[2]
             return type

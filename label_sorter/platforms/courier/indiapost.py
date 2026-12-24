@@ -7,18 +7,20 @@ import pandas as pd
 class IndiapostLabel(BaseLabel):
     TRACKING_ID_PATTERN = r'EY\d{9}IN'
     
-    def __init__(self, page_text, page_table = None, page_num = None):
-        super().__init__(page_text, page_table, page_num)
+    def __init__(self,page,page_number):
+        super().__init__(page,page_number)
     
     
 class PostBridgeLabel(IndiapostLabel):
-    def __init__(self, page_text, page_table = None, page_num = None):
-        super().__init__(page_text, page_table, page_num)
+    def __init__(self,page,page_number):
+        super().__init__(page,page_number)
 
     def get_pagetype(self):
         type = None
         if re.findall(self.TRACKING_ID_PATTERN,self.page_text):
             type = self.PAGE_TYPES[0]
+            self.product_table = self.get_product_table()
+            print(0,self.product_table, self.page_table)
         return type
     
     def get_page_summary(self) -> dict:
@@ -30,14 +32,8 @@ class PostBridgeLabel(IndiapostLabel):
         """
         # Shipping Label
         if self.get_pagetype() == self.PAGE_TYPES[0]:
-            self.tracking_id = self.extract_id("tracking")
-            prodname_header = 'Product name'; prodqty_header = 'Qty'
-            for row in self.page_table:
-                if type(row) == list and len(row) == 2:
-                    if row[0][0] == prodname_header:
-                        for data in row[1:]:
-                            print(data)
-                            self.label_items.append({
-                                "name" : data[0], "qty" : data[1]
-                            })
+            for index, row in self.product_table.iterrows():
+                self.label_items.append({
+                    "name" : row["Product name"], "qty" : row["Qty"]
+                })
             return self.label_items

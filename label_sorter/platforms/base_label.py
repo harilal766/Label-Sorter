@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 import re
+import pandas as pd
 from pdfplumber import page
 
 
@@ -28,12 +29,22 @@ class BaseLabel:
         self.page = page
         self.page_text = self.page.extract_text()
         self.page_table = self.page.extract_table()
+        self.product_table = None
         self.page_number = page_number
         self.label_pagetype = self.get_pagetype()
         
         self.order_id: str | None = None
         self.tracking_id: str | None = None
         self.label_items: list = []
+        
+    def get_product_table(self):
+        table = None
+        if self.page_table:
+            table = pd.DataFrame(
+                columns = self.page_table[0], data = self.page_table[1:],
+                index=None
+            )
+        return table
         
     def extract_id(self,pattern_type:str):
         pattern_types = {

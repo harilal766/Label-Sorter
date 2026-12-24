@@ -12,10 +12,7 @@ class TestShopifyLabel(TestBaseLabel):
     pages = pdf.pages
     
     testing_index = 0 ; test_page = pages[testing_index]
-    sh_inst = ShopifyLabel(
-        page_text= test_page.extract_text(), page_table=test_page.extract_table(),
-        page_num= testing_index+1
-    )
+    sh_inst = ShopifyLabel(test_page, testing_index+1)
     
     def test_get_pagetype(self):
         assert self.sh_inst.get_pagetype() == ShopifyLabel.PAGE_TYPES[0]

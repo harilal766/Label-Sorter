@@ -15,10 +15,7 @@ class TestPostBridge(TestIndiapost):
     pages = pdf.pages
     
     testing_index = 1; test_page = pages[testing_index]
-    in_inst = PostBridgeLabel(
-        page_text=test_page.extract_text(), page_table=test_page.extract_table(),
-        page_num=1
-    )
+    in_inst = PostBridgeLabel(test_page, testing_index)
     
     def test_pages(self):
         assert type(self.pages) == list
@@ -33,7 +30,7 @@ class TestPostBridge(TestIndiapost):
 
     def test_get_pagesummary(self):
         page_summary = self.in_inst.get_page_summary()
-        assert len(page_summary) >= 1
+        assert page_summary
 
 
 

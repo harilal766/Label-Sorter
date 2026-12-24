@@ -6,8 +6,8 @@ from label_sorter.sorter import LabelSorter
 
 class Test_LabelSorter:    
     platforms = {
-        "Amazon" : amazon_pdf,
-       # "Indiapost" : indiapost_pdf
+        "Amazon" : amazon_pdf, 
+        # "Indiapost" : indiapost_pdf
     }
     
     def test_find_platfrom(self):

@@ -158,19 +158,14 @@ class LabelSorter:
                     page_text = page.extract_text(); page_table = page.extract_table()
                     page_number = page_index+1
                     pages = [page_number-1, page_number] if self.platform == "Amazon" else [page_number]
-                    page_data = {
-                        "Shopify" : ShopifyLabel(page_text=page_text, page_table=page_table,page_num=page_number),
-                        "Amazon" : AmazonLabel(page_text=page_text, page_table=page_table,page_number=page_number),
-                        "Indiapost" : PostBridgeLabel(page_text=page_text, page_table=page_table, page_num=page_number)
-                    }
                 
                     if self.platform == "Shopify":
-                        label_instance = ShopifyLabel(page_text=page_text, page_table=page_table,page_num=page_number)
+                        label_instance = ShopifyLabel(page = page,page_number=page_number)
                     elif self.platform == "Amazon":
-                        label_instance = AmazonLabel(page = page,page_text=page_text, page_table=page_table,page_number=page_number)
-                        #label_instance = AmazonLabel(page = page,page_text=page_text, page_table=page_table,page_num=page_number)
+                        label_instance = AmazonLabel(page = page,page_number=page_number)
+                        #label_instance = AmazonLabel(page = page,page = page,page_number=page_number)
                     elif self.platform == "Indiapost":
-                        label_instance = PostBridgeLabel(page_text=page_text, page_table=page_table, page_num=page_number)
+                        label_instance = PostBridgeLabel(page = page,page_number=page_number)
 
                     #print(f"Platform : {self.platform}")
                     #print("Page summary")
