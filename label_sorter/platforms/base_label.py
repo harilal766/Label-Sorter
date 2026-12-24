@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 import re
+from pdfplumber import page
 
 
 class BaseLabel:
@@ -8,7 +9,7 @@ class BaseLabel:
     
     PAGE_TYPES : list = ["Shipping Label",]
     
-    def __init__(self, page_text : str, page_table : list = None, page_num: int = None):
+    def __init__(self, page : page, page_number: int = None):
         """
         This is where all the common characteristics of a label should start.
         
@@ -24,9 +25,10 @@ class BaseLabel:
             page_table (_type_): Tables in a page
             page_num (int, optional): Page number. Defaults to None.
         """
-        self.label_page_text = page_text
-        self.page_table = page_table
-        self.page_number = page_num
+        self.page = page
+        self.page_text = self.page.extract_text()
+        self.page_table = self.page.extract_table()
+        self.page_number = page_number
         self.label_pagetype = self.get_pagetype()
         
         self.order_id: str | None = None
@@ -42,7 +44,7 @@ class BaseLabel:
         try:
             if not selected_pattern:
                 raise NotImplementedError("Setup the subclass before doing this.")
-            id_match = re.findall(selected_pattern,self.label_page_text)
+            id_match = re.findall(selected_pattern,self.page_text)
             
             if id_match:
                 return id_match[-1]
@@ -58,7 +60,7 @@ class BaseLabel:
         pass
         basic_page_summary = {
             "page_number" : self.page_number,
-            "page_text" : self.label_page_text,
+            "page_text" : self.page_text,
             "page_table" : self.page_table,
             
             "order_id" : self.order_id,

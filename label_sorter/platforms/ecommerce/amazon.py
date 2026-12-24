@@ -9,8 +9,8 @@ class AmazonLabel(BaseLabel):
     
     PAGE_TYPES = BaseLabel.PAGE_TYPES + ["Invoice", "Invoice Overlap"]
     
-    def __init__(self, page_text, page_table,page_num):
-        super().__init__(page_text, page_table,page_num)
+    def __init__(self, page,page_number):
+        super().__init__(page,page_number)
         #self.amazon_product_name_pattern = r'\|\s[A-Z\d]+\s\(\s[A-Z\d-]+\s\)(\s|\n)Shipping Charges'
         self.product_name_pattern = r'\|\s[A-Z\d]+\s\(\s[A-Z\d-]+\s\)(\s|\n)'
         self.ship_date_pattern = r'\d{2}\.\d{2}\.\d{4}'
@@ -24,8 +24,12 @@ class AmazonLabel(BaseLabel):
                 type = self.PAGE_TYPES[0]
             else:
                 if len(self.page_table) > 0 and self.page_table[1][0].isnumeric():
-                    print(self.page_table)
-                    
+                    type = self.PAGE_TYPES[1]
+                    self.product_table = pd.DataFrame(
+                        columns=self.page_table[0], data=self.page_table[1:],index=None
+                    )
+                else:
+                    type = self.PAGE_TYPES[2]
             return type
         except Exception as e:
             print(e)
@@ -40,15 +44,7 @@ class AmazonLabel(BaseLabel):
             dict: _description_
         """
         try:
-            # start of amazon function in the future
-            # Ensuring invoice pages
-            #order_id_match = re.findall(self.ORDER_ID_PATTERN,self.page_text)
-
-            print(self.get_pagetype())
-            
             if self.get_pagetype() == self.PAGE_TYPES[1]:
-                print(99)
-                self.order_id = self.extract_id("order")
                 # Update product rows based on overlapped and normal invoice pages
                 # the whole table in the invoice page is made as a 2d array, it should be made into a dictionary or pandas df form
                 sl_no = pd.to_numeric(self.product_table["Sl.\nNo"], errors="coerce")

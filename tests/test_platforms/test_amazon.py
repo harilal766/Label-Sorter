@@ -11,14 +11,10 @@ class TestAmazon(TestBaseLabel):
     pages = pdf.pages
     
     testing_index = 1 ; test_page = pages[testing_index]
-    am_inst = AmazonLabel(
-        page_text= test_page.extract_text(), page_table=test_page.extract_table(),
-        page_num= testing_index+1
-    )
+    am_inst = AmazonLabel(page = test_page, page_number=testing_index + 1)
 
     def test_get_page_type(self):
         pagetype = self.am_inst.get_pagetype() 
-        print(pagetype)
         assert pagetype == self.am_inst.PAGE_TYPES[self.testing_index]
 
     def test_get_page_summary(self):

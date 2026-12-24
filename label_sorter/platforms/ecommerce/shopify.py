@@ -19,7 +19,7 @@ class ShopifyLabel(BaseLabel):
             _type_: _description_
         """
         page_type = None
-        order_id_match = re.findall(self.ORDER_ID_PATTERN,self.label_page_text)
+        order_id_match = re.findall(self.ORDER_ID_PATTERN,self.page_text)
         if order_id_match:
             page_type = self.PAGE_TYPES[0]
         return page_type
@@ -33,7 +33,7 @@ class ShopifyLabel(BaseLabel):
         """
         try:
             if self.get_pagetype() == self.PAGE_TYPES[0]:
-                items =  re.search(self.LABEL_PROD_PATTERN, self.label_page_text, re.DOTALL)
+                items =  re.search(self.LABEL_PROD_PATTERN, self.page_text, re.DOTALL)
                 if items:
                     prod_details = items.group(1)
                     print(prod_details)

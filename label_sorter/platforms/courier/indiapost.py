@@ -17,7 +17,7 @@ class PostBridgeLabel(IndiapostLabel):
 
     def get_pagetype(self):
         type = None
-        if re.findall(self.TRACKING_ID_PATTERN,self.label_page_text):
+        if re.findall(self.TRACKING_ID_PATTERN,self.page_text):
             type = self.PAGE_TYPES[0]
         return type
     
