@@ -42,7 +42,7 @@ class BaseLabel:
         col, row = None
         if self.page_table:
             if self.PLATFORM == "Amazon":
-                col, row = self.page_table[0], self.page_table[1:]
+                col, row = self.page_table[0][0], self.page_table[0][1:]
             elif self.PLATFORM == "Indiapost":
                 col, row = self.page_table[-1][0], self.page_table[-1][1:]
 
