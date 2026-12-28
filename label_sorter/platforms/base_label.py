@@ -7,7 +7,7 @@ from pdfplumber import page
 class BaseLabel:
     ORDER_ID_PATTERN : str | None = None
     TRACKING_ID_PATTERN : str | None = None
-    
+    PLATFORM : str = None
     PAGE_TYPES : list = ["Shipping Label",]
     
     def __init__(self, page : page, page_number: int = None):
@@ -28,7 +28,7 @@ class BaseLabel:
         """
         self.page = page
         self.page_text = self.page.extract_text()
-        self.page_table = self.page.extract_table()
+        self.page_table = self.page.extract_tables()
         self.product_table = None
         self.page_number = page_number
         self.label_pagetype = self.get_pagetype()
@@ -39,11 +39,18 @@ class BaseLabel:
         
     def get_product_table(self):
         table = None
+        col, row = None
         if self.page_table:
-            table = pd.DataFrame(
-                columns = self.page_table[0], data = self.page_table[1:],
-                index=None
-            )
+            if self.PLATFORM == "Amazon":
+                col, row = self.page_table[0], self.page_table[1:]
+            elif self.PLATFORM == "Indiapost":
+                col, row = self.page_table[-1][0], self.page_table[-1][1:]
+
+            if col and row: 
+                table = pd.DataFrame(
+                    columns = self.page_table[0], data = self.page_table[1:],
+                    index=None
+                )
         return table
         
     def extract_id(self,pattern_type:str):

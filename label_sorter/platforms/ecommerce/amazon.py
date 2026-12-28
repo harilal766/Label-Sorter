@@ -6,7 +6,7 @@ import pandas as pd
 class AmazonLabel(BaseLabel):
     ORDER_ID_PATTERN = r'\d{3}-\d{7}-\d{7}'
     TRACKING_ID_PATTERN = r'AWB#*\s\d{12}'
-    
+    PLATFORM = "Amazon"
     PAGE_TYPES = BaseLabel.PAGE_TYPES + ["Invoice", "Invoice Overlap"]
     
     def __init__(self, page,page_number):

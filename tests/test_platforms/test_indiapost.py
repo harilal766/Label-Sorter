@@ -14,7 +14,7 @@ class TestPostBridge(TestIndiapost):
     pdf = pdfplumber.open(indiapost_pdf)
     pages = pdf.pages
     
-    testing_index = 1; test_page = pages[testing_index]
+    testing_index = 0; test_page = pages[testing_index]
     in_inst = PostBridgeLabel(test_page, testing_index)
     
     def test_pages(self):

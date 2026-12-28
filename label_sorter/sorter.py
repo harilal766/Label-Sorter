@@ -175,7 +175,7 @@ class LabelSorter:
                         page_summary = label_instance.get_page_summary()
                         
 
-                        if page_summary != None and len(page_summary.keys) > 0:
+                        if page_summary != None and len(page_summary) > 0:
                             pages_to_insert = [label_instance.page_number - 1,label_instance.page_number] if self.platform == "Amazon" else [label_instance.page_number]
                             variation_names = summary_dict.keys()
                             if len(page_summary) == 1:

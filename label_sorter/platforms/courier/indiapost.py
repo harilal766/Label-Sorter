@@ -19,8 +19,10 @@ class PostBridgeLabel(IndiapostLabel):
         type = None
         if re.findall(self.TRACKING_ID_PATTERN,self.page_text):
             type = self.PAGE_TYPES[0]
+            if self.page_table:
+                print(self.page_table)
+                
             self.product_table = self.get_product_table()
-            print(0,self.product_table, self.page_table)
         return type
     
     def get_page_summary(self) -> dict:
