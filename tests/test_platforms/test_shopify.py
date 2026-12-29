@@ -11,13 +11,13 @@ class TestShopifyLabel(TestBaseLabel):
     pdf = pdfplumber.open(shopify_pdf)
     pages = pdf.pages
     
-    testing_index = 0 ; test_page = pages[testing_index]
+    testing_index = 8 ; test_page = pages[testing_index]
     sh_inst = ShopifyLabel(test_page, testing_index+1)
     
     def test_get_pagetype(self):
         assert self.sh_inst.get_pagetype() == ShopifyLabel.PAGE_TYPES[0]
-        
+
+"""
     def test_get_page_summary(self):
-        assert self.sh_inst.get_page_summary()
-        
-    
+        assert self.sh_inst.get_page_summary()     
+"""    

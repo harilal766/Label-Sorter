@@ -6,7 +6,7 @@ class ShopifyLabel(BaseLabel):
     PAGE_TYPES = BaseLabel.PAGE_TYPES + ["Invoice"]
     PLATFORM = "Shopify"
     
-    LABEL_PROD_PATTERN = r'ITEMS QUANTITY\s*(.*?)\s*Thank you for shopping with us!'
+    LABEL_PROD_PATTERN = r'ITEMS QUANTITY\n(.*\n)*Thank you for shopping with us!'
     LABEL_QTY_PATTERN = r'\d+\sof\s\d+'
     
     def __init__(self,page,page_number):
@@ -23,7 +23,9 @@ class ShopifyLabel(BaseLabel):
         order_id_match = re.findall(self.ORDER_ID_PATTERN,self.page_text)
         if order_id_match:
             page_type = self.PAGE_TYPES[0]
-            print(self.page_tables)
+            products_match = re.search(self.LABEL_PROD_PATTERN,self.page_text)
+            if products_match:
+                print(products_match.group(0))
         return page_type
     
     def get_page_summary(self):
