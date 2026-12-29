@@ -28,7 +28,7 @@ class BaseLabel:
         """
         self.page = page
         self.page_text = self.page.extract_text()
-        self.page_table = self.page.extract_tables()
+        self.page_tables = self.page.extract_tables()
         self.product_table = None
         self.page_number = page_number
         self.label_pagetype = self.get_pagetype()
@@ -39,16 +39,15 @@ class BaseLabel:
         
     def get_product_table(self):
         table = None
-        col, row = None
-        if self.page_table:
+        nested_product_list = None
+        if self.page_tables:
             if self.PLATFORM == "Amazon":
-                col, row = self.page_table[0][0], self.page_table[0][1:]
+                nested_product_list = self.page_tables[0]
             elif self.PLATFORM == "Indiapost":
-                col, row = self.page_table[-1][0], self.page_table[-1][1:]
-
-            if col and row: 
+                nested_product_list = self.page_tables[-1]
+            if nested_product_list: 
                 table = pd.DataFrame(
-                    columns = self.page_table[0], data = self.page_table[1:],
+                    columns = nested_product_list[0], data = nested_product_list[1:],
                     index=None
                 )
         return table
@@ -79,7 +78,7 @@ class BaseLabel:
         basic_page_summary = {
             "page_number" : self.page_number,
             "page_text" : self.page_text,
-            "page_table" : self.page_table,
+            "page_table" : self.page_tables,
             
             "order_id" : self.order_id,
             "items" : self.label_items

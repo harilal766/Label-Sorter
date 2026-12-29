@@ -6,6 +6,7 @@ import pandas as pd
 
 class IndiapostLabel(BaseLabel):
     TRACKING_ID_PATTERN = r'EY\d{9}IN'
+    PLATFORM = "Indiapost"
     
     def __init__(self,page,page_number):
         super().__init__(page,page_number)
@@ -19,10 +20,8 @@ class PostBridgeLabel(IndiapostLabel):
         type = None
         if re.findall(self.TRACKING_ID_PATTERN,self.page_text):
             type = self.PAGE_TYPES[0]
-            if self.page_table:
-                print(self.page_table)
-                
-            self.product_table = self.get_product_table()
+            if self.page_tables:
+                self.product_table = self.get_product_table()
         return type
     
     def get_page_summary(self) -> dict:

@@ -7,10 +7,9 @@ from pprint import pprint
 
 
 class TestAmazon(TestBaseLabel):
-    pdf = pdfplumber.open(amazon_pdf)
-    pages = pdf.pages
+    pdf = pdfplumber.open(amazon_pdf); pages = pdf.pages
     
-    testing_index = 1 ; test_page = pages[testing_index]
+    testing_index = 2; test_page = pages[testing_index]
     am_inst = AmazonLabel(page = test_page, page_number=testing_index + 1)
 
     def test_get_page_type(self):

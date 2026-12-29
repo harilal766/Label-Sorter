@@ -18,10 +18,10 @@ class AmazonLabel(BaseLabel):
     def get_pagetype(self):
         type = None
         try:
-            if self.page_table == None:
+            if self.page_tables == []:
                 type = self.PAGE_TYPES[0]
             else:
-                if len(self.page_table) > 0 and self.page_table[1][0].isnumeric():
+                if len(self.page_tables) > 0 and self.page_tables[0][1][0].isnumeric():
                     type = self.PAGE_TYPES[1]
                     self.product_table = self.get_product_table()
                 else:
