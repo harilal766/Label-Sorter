@@ -151,6 +151,7 @@ class LabelSorter:
         """
         # summary dictionaries
         summary_dict = {}; single_items_summary = {}; mixed_items_summary = {}
+        chosen_class = None; chosen_instance = None
         try:
             with pdfplumber.open(self.input_filepath) as pdf_file:
                 self.order_count = 0
@@ -158,17 +159,15 @@ class LabelSorter:
                     page_text = page.extract_text(); page_table = page.extract_table()
                     page_number = page_index+1
                     pages = [page_number-1, page_number] if self.platform == "Amazon" else [page_number]
-                
-                    if self.platform == "Shopify":
-                        label_instance = ShopifyLabel(page = page,page_number=page_number)
-                    elif self.platform == "Amazon":
-                        label_instance = AmazonLabel(page = page,page_number=page_number)
-                        #label_instance = AmazonLabel(page = page,page = page,page_number=page_number)
-                    elif self.platform == "Indiapost":
-                        label_instance = PostBridgeLabel(page = page,page_number=page_number)
 
-                    #print(f"Platform : {self.platform}")
-                    #print("Page summary")
+                    label_classes = {
+                        "Shopify" : ShopifyLabel, "Amazon" : AmazonLabel, "Shopify" : ShopifyLabel
+                    }
+
+                    chosen_class = label_classes.get(self.platform,None)
+                    if chosen_class == None:
+                        sys.exit("Unable to find platform of the label.")
+                    label_instance = chosen_class(page, page_number)
 
 
                     if label_instance != None:
